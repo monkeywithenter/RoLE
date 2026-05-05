@@ -1,0 +1,15 @@
+# python
+__pycache__/
+
+# env
+/.venv
+
+# cache
+/log
+/models-cache
+
+# agent
+/.claude
+/CLAUDE.md
+
+
