@@ -32,7 +32,7 @@ from urllib.request import urlopen
 
 VLLM_METRICS_URL = os.environ.get("VLLM_METRICS_URL", "http://localhost:8020/metrics")
 VLLM_MODELS_URL = os.environ.get("VLLM_MODELS_URL", "http://localhost:8020/v1/models")
-LOG_DIR = Path(os.environ.get("VLLM_LOG_DIR", str(Path(__file__).parent / "log")))
+LOG_DIR = Path(os.environ.get("VLLM_LOG_DIR", str(Path(__file__).parent.parent / "logs")))
 MAX_MODEL_LEN = 0
 _CONTEXT_CACHE = {"value": 0, "ts": 0}
 

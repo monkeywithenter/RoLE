@@ -102,29 +102,29 @@ echo "Model dir: ${MODEL_DIR}"
 # Bumping GENESIS_PIN requires re-running verify-full.sh against your composes
 # to confirm the new commit works on your config — Genesis releases sometimes
 # alter spec-verify routing in ways that affect tool-call extraction.
-GENESIS_PIN="${GENESIS_PIN:-917519b}"
+# GENESIS_PIN="${GENESIS_PIN:-917519b}"
 
-if [[ "${SKIP_GENESIS:-0}" != "1" ]]; then
-  if [[ -d "${GENESIS_DIR}/.git" ]]; then
-    echo "[genesis] Already cloned at ${GENESIS_DIR} — fetching + checking out ${GENESIS_PIN} ..."
-    (cd "${GENESIS_DIR}" && git fetch origin && git checkout "${GENESIS_PIN}" 2>&1 | tail -3)
-  else
-    echo "[genesis] Cloning Sandermage/genesis-vllm-patches at ${GENESIS_PIN} ..."
-    # Full clone (commit SHAs aren't reachable via --branch + --depth 1).
-    git clone https://github.com/Sandermage/genesis-vllm-patches.git "${GENESIS_DIR}"
-    (cd "${GENESIS_DIR}" && git checkout "${GENESIS_PIN}")
-  fi
+# if [[ "${SKIP_GENESIS:-0}" != "1" ]]; then
+#   if [[ -d "${GENESIS_DIR}/.git" ]]; then
+#     echo "[genesis] Already cloned at ${GENESIS_DIR} — fetching + checking out ${GENESIS_PIN} ..."
+#     (cd "${GENESIS_DIR}" && git fetch origin && git checkout "${GENESIS_PIN}" 2>&1 | tail -3)
+#   else
+#     echo "[genesis] Cloning Sandermage/genesis-vllm-patches at ${GENESIS_PIN} ..."
+#     # Full clone (commit SHAs aren't reachable via --branch + --depth 1).
+#     git clone https://github.com/Sandermage/genesis-vllm-patches.git "${GENESIS_DIR}"
+#     (cd "${GENESIS_DIR}" && git checkout "${GENESIS_PIN}")
+#   fi
 
-  # v7.14+ layout sanity check
-  if [[ ! -d "${GENESIS_DIR}/vllm/_genesis" ]]; then
-    echo "ERROR: genesis tree at ${GENESIS_PIN} missing vllm/_genesis package." >&2
-    echo "       Re-run with GENESIS_PIN=<other-ref> to try a different version." >&2
-    exit 1
-  fi
-  echo "[genesis] Pinned to ${GENESIS_PIN} ($(cd "${GENESIS_DIR}" && git rev-parse --short HEAD))"
-else
-  echo "[genesis] SKIP_GENESIS=1 — not cloning."
-fi
+#   # v7.14+ layout sanity check
+#   if [[ ! -d "${GENESIS_DIR}/vllm/_genesis" ]]; then
+#     echo "ERROR: genesis tree at ${GENESIS_PIN} missing vllm/_genesis package." >&2
+#     echo "       Re-run with GENESIS_PIN=<other-ref> to try a different version." >&2
+#     exit 1
+#   fi
+#   echo "[genesis] Pinned to ${GENESIS_PIN} ($(cd "${GENESIS_DIR}" && git rev-parse --short HEAD))"
+# else
+#   echo "[genesis] SKIP_GENESIS=1 — not cloning."
+# fi
 echo ""
 
 # ---------- Model download ----------

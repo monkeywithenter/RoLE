@@ -5,11 +5,13 @@ __pycache__/
 /.venv
 
 # cache
-/log
+/logs
 /models-cache
 
 # agent
 /.claude
 /CLAUDE.md
 
+# other
+genesis/
 

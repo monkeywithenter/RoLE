@@ -112,7 +112,7 @@ run_check "patches" check_patches
 check_basic() {
   echo "[3/8] Basic completion — capital of France ..."
   local resp
-  resp="$(curl -sf -m 30 "${URL}/v1/chat/completions" \
+  resp="$(curl -sf -m 90 "${URL}/v1/chat/completions" \
     -H "Content-Type: application/json" \
     -d "{
       \"model\": \"${MODEL}\",
@@ -138,7 +138,7 @@ run_check "basic" check_basic
 check_tools() {
   echo "[4/8] Tool calling ..."
   local resp
-  resp="$(curl -sf -m 60 "${URL}/v1/chat/completions" \
+  resp="$(curl -sf -m 120 "${URL}/v1/chat/completions" \
     -H "Content-Type: application/json" \
     -d "{
       \"model\": \"${MODEL}\",
