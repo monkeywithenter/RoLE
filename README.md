@@ -8,7 +8,7 @@ Currently, RoLE supports the following models:
 
 | Model | Version | KV Cache | TPS (Narr/Code) | Context Length |
 | :---: | :---: | :---: | :---: | :---: |
-| **qwen3.6-27b** | int4-AutoRound | fp8 | 51 / 65 | 75K |
+| **qwen3.6-27b** | int4-AutoRound | fp8 | 51 / 65 | 82K |
 
 ## Prerequisites
 
