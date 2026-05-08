@@ -67,17 +67,9 @@ choose() {
   done
 }
 
-# --- wizard ---
+# --- default variant ---
 if [[ -z "$VARIANT" ]]; then
-  echo ""
-  echo "club-3090 launcher — select your tools-text variant."
-  echo "(Use --variant <name> next time to skip the wizard.)"
-  echo ""
-
-  VARIANT=$(choose "What's your main workload?" \
-    "tools-text (Standard IDE agents — Cline / Cursor)" "vllm/tools-text" \
-    "tools-text-ethink (Extended thinking)" "vllm/tools-text-ethink" \
-    "tools-text-nthink (Non-thinking / fast mode)" "vllm/tools-text-nthink")
+  VARIANT="vllm/tools-text"
 fi
 
 # --- launch + verify ---
